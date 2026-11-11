@@ -1,151 +1,67 @@
 ════════════════════════════════════════════════════════════════
-    🎉 PORTAFOLIO COMPLETAMENTE ORGANIZADO Y ACTUALIZADO 🎉
+    PORTAFOLIO GABRIEL CR · DISEÑO EDITORIAL
 ════════════════════════════════════════════════════════════════
 
-✅ CAMBIOS REALIZADOS:
+✅ CAMBIOS DE ESTA VERSIÓN
 
-1. ❌ ELIMINADA carpeta duplicada "Portafolio/Portafolio/"
-2. ❌ ELIMINADO archivo backup "estilo.css.backup"
-3. ✅ ESTRUCTURA limpia y profesional
-4. ✅ DISEÑO retro-dark moderno aplicado
-5. ✅ ANIMACIONES de tarjetas implementadas
-6. ✅ GALERÍAS con lightbox para todos los proyectos
-7. ✅ SEO optimizado con meta tags
-8. ✅ README.md documentación completa
-9. ✅ .gitignore para Git
-10. ✅ ESTRUCTURA.txt mapa visual del proyecto
-
-════════════════════════════════════════════════════════════════
-    📂 ARCHIVOS ACTUALES (SIN DUPLICADOS)
-════════════════════════════════════════════════════════════════
-
-Portafolio/
-├── index.html       ✓ Actualizado con diseño retro-dark
-├── estilo.css       ✓ Nuevo diseño con animaciones
-├── script.js        ✓ Galerías y animaciones funcionando
-├── README.md        ✓ Documentación completa
-├── .gitignore       ✓ Configurado para Git
-├── ESTRUCTURA.txt   ✓ Mapa visual del proyecto
-├── LEEME_PRIMERO.txt ✓ Este archivo
-├── Docs/            ✓ PDFs organizados
-└── Imagenes/        ✓ Imágenes organizadas
+1. Nuevo diseño editorial basado en Imagenes/Diseñop1.jpg
+   (beige #d5d0b6 + negro cálido #151311)
+2. Modo claro / oscuro con botón en el encabezado (se recuerda)
+3. Tarjetas de borde grueso, etiquetas condensadas y pastillas punteadas
+4. Filtros en el portfolio: Todos, Sistemas, Web, Soporte
+5. Tarjeta "¡Tu proyecto aquí!" que lleva a Contacto
+6. Footer oscuro con logo GCR animado y botón para copiar el correo
+7. Galería única (lightbox) con navegación por teclado
+8. Animaciones nuevas (ver abajo)
+9. Se mantiene toda la información del portafolio original
+10. README.md con la documentación del proyecto
 
 ════════════════════════════════════════════════════════════════
-    🚀 CÓMO VISUALIZAR TU PORTAFOLIO
+    📂 ARCHIVOS
+════════════════════════════════════════════════════════════════
+
+Portafolio-0G/
+├── index.html        Página principal
+├── estilo.css        Estilos, temas y animaciones
+├── script.js         Funcionalidad y animaciones
+├── README.md         Documentación del proyecto
+├── ESTRUCTURA.txt    Mapa del proyecto
+├── LEEME_PRIMERO.txt Este archivo
+├── Docs/             CV.pdf
+└── Imagenes/         Fotos, capturas y referencias de diseño
+
+════════════════════════════════════════════════════════════════
+    🚀 CÓMO VISUALIZARLO
 ════════════════════════════════════════════════════════════════
 
 OPCIÓN 1: Doble clic en "index.html"
 
-OPCIÓN 2: Desde VS Code
-   1. Instalar extensión "Live Server"
-   2. Click derecho en index.html
-   3. Seleccionar "Open with Live Server"
-
-OPCIÓN 3: Desde terminal
-   cd "C:\Users\GABRIEL CR\Desktop\Portafolio"
-   start index.html
+OPCIÓN 2: VS Code → extensión "Live Server" →
+          clic derecho en index.html → "Open with Live Server"
 
 ════════════════════════════════════════════════════════════════
-    🎨 CARACTERÍSTICAS DEL NUEVO DISEÑO
+    ✨ ANIMACIONES
 ════════════════════════════════════════════════════════════════
 
-✨ DISEÑO RETRO-DARK
-   • Fondo oscuro elegante (#0a0a0a)
-   • Acentos dorados (#d4af37) y azules (#4a90e2)
-   • Patrón de rejilla sutil
-   • Sin colores fosforescentes
-
-🎯 TARJETAS ANIMADAS
-   • Aparecen con efecto scale + fade
-   • Animaciones al hacer scroll
-   • Hover effects con elevación 3D
-   • Delays escalonados
-
-🖼️ GALERÍAS INTERACTIVAS
-   • 4 proyectos con lightbox
-   • Navegación con flechas
-   • Miniaturas clicables
-   • Responsive en móviles
-
-📱 100% RESPONSIVE
-   • Desktop, tablet y móvil
-   • Grid adaptativo
-   • Menú hamburguesa
+• Títulos letra por letra y líneas que se dibujan
+• Frase principal que se enciende palabra por palabra
+• Roles escritos tipo máquina de escribir
+• Tarjetas que se levantan con sombra sólida al pasar el mouse
+• Zoom de imagen y botón "Ver galería" en los proyectos
+• Filtros del portfolio con transición
+• Barras de skills rayadas con contador de porcentaje
+• Cambio de tema con círculo expansivo (Chrome / Edge)
+• Encabezado que se oculta al bajar y reaparece al subir
+• Respeta la opción del sistema "reducir movimiento"
 
 ════════════════════════════════════════════════════════════════
-    📊 PROYECTOS INCLUIDOS
+    📊 PROYECTOS
 ════════════════════════════════════════════════════════════════
 
-1. 🏢 Sistema BOA (Principal)
-   • Gestión de Herramientas Aeronáuticas
-   • Angular + PHP + PostgreSQL
-   • 3 capturas: B1.png, B2.png, B3.png
-
-2. 🛍️ Tienda Online
-   • E-commerce completo
-   • 3 imágenes de galería
-
-3. 🔧 Soporte Técnico BOA
-   • Configuración de equipos
-   • 3 imágenes de galería
-
-4. 🍔 Restaurante Web
-   • Menú interactivo
-   • 3 imágenes de galería
-
-════════════════════════════════════════════════════════════════
-    📝 ARCHIVOS DE DOCUMENTACIÓN
-════════════════════════════════════════════════════════════════
-
-📋 README.md
-   • Descripción completa del proyecto
-   • Stack tecnológico
-   • Instrucciones de uso
-   • Paleta de colores
-
-📊 ESTRUCTURA.txt
-   • Mapa visual detallado
-   • Organización de archivos
-   • Explicación de cada sección
-
-🚫 .gitignore
-   • Configurado para Git
-   • Excluye archivos IDE y temporales
-
-════════════════════════════════════════════════════════════════
-    ✅ VERIFICACIÓN FINAL
-════════════════════════════════════════════════════════════════
-
-[✓] Sin carpetas duplicadas
-[✓] Sin archivos backup
-[✓] Todas las rutas correctas
-[✓] Imágenes organizadas
-[✓] PDFs en su lugar
-[✓] CSS actualizado (29 KB)
-[✓] HTML actualizado (21 KB)
-[✓] JavaScript actualizado (7.6 KB)
-[✓] Documentación completa
-
-════════════════════════════════════════════════════════════════
-    🎓 PRÓXIMOS PASOS SUGERIDOS
-════════════════════════════════════════════════════════════════
-
-1. 🌐 Subir a GitHub
-   git init
-   git add .
-   git commit -m "Initial commit - Portafolio retro-dark"
-   git remote add origin [TU_REPO]
-   git push -u origin main
-
-2. 🚀 Desplegar en línea
-   • GitHub Pages (gratis)
-   • Netlify (gratis)
-   • Vercel (gratis)
-
-3. 📧 Compartir
-   • LinkedIn
-   • CV digital
-   • Aplicaciones de trabajo
+1. Sistema BOA        · Sistemas / Web · B1, B2, B3
+2. Tienda Online      · Web            · Proyecto1.png
+3. Soporte Técnico    · Soporte        · Config.jpeg, F4, F5, F3
+4. Restaurante Web    · Web            · Proyecto2.png
 
 ════════════════════════════════════════════════════════════════
 
