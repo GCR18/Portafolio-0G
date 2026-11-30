@@ -149,10 +149,10 @@ function declaracionAnimada() {
 function rolesAnimados() {
     const destino = document.getElementById('rol-texto');
     const roles = [
-        'Ingeniero de Sistemas - Estudiante',
-        'Desarrollador Web · Angular · PHP · PXP',
-        'Soporte Técnico · BoA',
-        'Scrum Master · CertiProf'
+        'Ingeniero de Sistemas',
+        'Desarrollador Web · Angular · PHP · SQL',
+        'IA aplicada al desarrollo',
+        'Scrum · SFPC CertiProf'
     ];
     if (reducirMovimiento) return;
 
@@ -177,63 +177,6 @@ function rolesAnimados() {
     setTimeout(tick, 3000);
 }
 
-// ---------- Contadores y barras de habilidades ----------
-function contar(elemento, fin, sufijo = '', duracion = 1500) {
-    if (reducirMovimiento) { elemento.textContent = fin + sufijo; return; }
-    const inicio = performance.now();
-    function paso(ahora) {
-        const t = Math.min((ahora - inicio) / duracion, 1);
-        elemento.textContent = Math.round(fin * (1 - Math.pow(1 - t, 3))) + sufijo;
-        if (t < 1) requestAnimationFrame(paso);
-    }
-    requestAnimationFrame(paso);
-}
-
-function animarHabilidades() {
-    document.querySelectorAll('.skills-grid .caja').forEach(caja => {
-        alVer(caja, () => {
-            caja.querySelectorAll('.skill').forEach((skill, i) => {
-                const nivel = +skill.dataset.nivel;
-                setTimeout(() => {
-                    skill.querySelector('.barra span').style.width = nivel + '%';
-                    contar(skill.querySelector('b'), nivel, '%');
-                }, 300 + i * 120);
-            });
-        }, 0.3);
-    });
-}
-
-// ---------- Filtros del portfolio ----------
-function filtrosPortfolio() {
-    const botones = document.querySelectorAll('#filtros .pastilla');
-    const proyectos = document.querySelectorAll('#galeria .proyecto');
-
-    botones.forEach(boton => {
-        boton.addEventListener('click', () => {
-            const filtro = boton.dataset.filtro;
-            botones.forEach(b => b.classList.toggle('activa', b === boton));
-
-            // Salida
-            proyectos.forEach(p => p.classList.add('saliendo'));
-            setTimeout(() => {
-                proyectos.forEach((p, i) => {
-                    const categorias = p.dataset.categoria.split(' ');
-                    const mostrar = filtro === 'todos' || categorias.includes(filtro) || categorias.includes('todos');
-                    p.classList.toggle('oculto', !mostrar);
-                    p.classList.remove('visible');
-                    p.style.setProperty('--retraso', (i * 0.07) + 's');
-                });
-                // Entrada
-                requestAnimationFrame(() => requestAnimationFrame(() => {
-                    proyectos.forEach(p => {
-                        p.classList.remove('saliendo');
-                        if (!p.classList.contains('oculto')) p.classList.add('visible');
-                    });
-                }));
-            }, 300);
-        });
-    });
-}
 
 // ---------- Footer ----------
 function footerAnimado() {
@@ -265,34 +208,21 @@ const galerias = {
     boa: {
         titulo: 'Sistema de Gestión de Herramientas - BOA',
         imagenes: [
-            { src: 'Imagenes/B1.png', caption: 'Vista principal del sistema - Dashboard y módulo de gestión de herramientas' },
-            { src: 'Imagenes/B2.png', caption: 'Módulo de gestión - Control de inventario y trazabilidad' },
-            { src: 'Imagenes/B3.png', caption: 'Panel de reportes - Análisis y auditoría de movimientos' }
+            { src: 'Imagenes/web/S4.webp', caption: 'Inicio de sesión del sistema' },
+            { src: 'Imagenes/web/S1.webp', caption: 'Dashboard general - Indicadores de herramientas' },
+            { src: 'Imagenes/web/S2.webp', caption: 'Módulo de inventario' },
+            { src: 'Imagenes/web/S3.webp', caption: 'Inventario - Ubicación por almacén, estante y nivel' }
         ]
     },
-    1: {
-        titulo: 'Tienda Online',
-        imagenes: [
-            { src: 'Imagenes/Proyecto1.png', caption: 'Página principal de la tienda online' },
-            { src: 'Imagenes/Proyecto1.png', caption: 'Vista detallada del sistema' },
-            { src: 'Imagenes/Proyecto1.png', caption: 'Panel de administración' }
-        ]
-    },
-    2: {
+    soporte: {
         titulo: 'Soporte Técnico - BOA',
         imagenes: [
-            { src: 'Imagenes/Config.jpeg', caption: 'Configuración y mantenimiento de equipos' },
-            { src: 'Imagenes/F4.jpg', caption: 'Soporte técnico especializado' },
-            { src: 'Imagenes/F5.jpg', caption: 'Mantenimiento preventivo' },
-            { src: 'Imagenes/F3.jpg', caption: 'Instalación de sistemas' }
-        ]
-    },
-    3: {
-        titulo: 'Restaurante Web',
-        imagenes: [
-            { src: 'Imagenes/Proyecto2.png', caption: 'Página principal del restaurante' },
-            { src: 'Imagenes/Proyecto2.png', caption: 'Menú interactivo' },
-            { src: 'Imagenes/Proyecto2.png', caption: 'Sistema de reservas' }
+            { src: 'Imagenes/web/Soporte1.webp', caption: 'Hangar de mantenimiento de Boliviana de Aviación' },
+            { src: 'Imagenes/web/Soporte2.webp', caption: 'Puesto de trabajo en el almacén' },
+            { src: 'Imagenes/web/Soporte3.webp', caption: 'Plataforma del aeropuerto' },
+            { src: 'Imagenes/web/Soporte4.webp', caption: 'Interior del hangar de mantenimiento' },
+            { src: 'Imagenes/web/Soporte5.webp', caption: 'Oficinas de Boliviana de Aviación' },
+            { src: 'Imagenes/web/Soporte6.webp', caption: 'Aeronave de BoA en plataforma' }
         ]
     }
 };
@@ -303,7 +233,7 @@ const lbThumbs = document.getElementById('lightbox-thumbs');
 let galeriaActual = null;
 let indiceActual = 0;
 
-function abrirGaleria(id) {
+function abrirGaleria(id, inicio = 0) {
     galeriaActual = galerias[id];
     document.getElementById('lightbox-titulo').textContent = galeriaActual.titulo;
 
@@ -316,7 +246,7 @@ function abrirGaleria(id) {
         lbThumbs.appendChild(thumb);
     });
 
-    mostrarImagen(0);
+    mostrarImagen(inicio);
     lightbox.classList.add('abierto');
     document.body.classList.add('bloqueado');
 }
@@ -343,10 +273,50 @@ function mostrarImagen(indice) {
     lbThumbs.querySelectorAll('img').forEach((t, i) => t.classList.toggle('active', i === indiceActual));
 }
 
-document.querySelectorAll('.proyecto[data-galeria]').forEach(tarjeta => {
-    tarjeta.addEventListener('click', () => abrirGaleria(tarjeta.dataset.galeria));
+// ---------- Proyectos: presentación automática + miniaturas ----------
+document.querySelectorAll('.proyecto-dest').forEach(tarjeta => {
+    const id = tarjeta.dataset.galeria;
+    const imagenes = galerias[id].imagenes;
+    const slides = tarjeta.querySelector('.dest-slides');
+    const thumbs = tarjeta.querySelector('.dest-thumbs');
+    const contador = tarjeta.querySelector('.dest-cont');
+    const DURACION = 4000;
+    let actual = 0, temporizador = null;
+
+    slides.innerHTML = imagenes.map((img, i) =>
+        `<img src="${img.src}" alt="${img.caption}" loading="lazy" class="${i === 0 ? 'activa' : ''}">`).join('');
+    thumbs.innerHTML = imagenes.map((img, i) =>
+        `<button type="button" class="${i === 0 ? 'activa' : ''}" aria-label="Ver: ${img.caption}"><img src="${img.src}" alt="" loading="lazy"></button>`).join('');
+    const fotos = slides.querySelectorAll('img');
+    const botones = thumbs.querySelectorAll('button');
+
+    function ir(i) {
+        actual = (i + imagenes.length) % imagenes.length;
+        fotos.forEach((f, k) => f.classList.toggle('activa', k === actual));
+        botones.forEach((b, k) => b.classList.toggle('activa', k === actual));
+        contador.textContent = String(actual + 1).padStart(2, '0') + '/' + String(imagenes.length).padStart(2, '0');
+    }
+    function iniciar() {
+        if (reducirMovimiento || temporizador) return;
+        temporizador = setInterval(() => ir(actual + 1), DURACION);
+        ir(actual);
+    }
+    function detener() {
+        clearInterval(temporizador); temporizador = null;
+    }
+    ir(0);
+
+    // Solo avanza cuando la tarjeta está en pantalla
+    new IntersectionObserver(([e]) => e.isIntersecting ? iniciar() : detener(), { threshold: 0.35 }).observe(tarjeta);
+
+    botones.forEach((b, i) => b.addEventListener('click', e => {
+        e.stopPropagation();
+        abrirGaleria(id, i);
+    }));
+    tarjeta.addEventListener('click', () => abrirGaleria(id, actual));
     tarjeta.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirGaleria(tarjeta.dataset.galeria); }
+        if (e.target !== tarjeta) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirGaleria(id, actual); }
     });
 });
 
@@ -362,14 +332,98 @@ document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') mostrarImagen(indiceActual + 1);
 });
 
+// =========================================================
+// VISOR DE CERTIFICADOS (como un PDF, pero solo visualización)
+// =========================================================
+const certificados = [
+        ['Título Profesional – Ingeniero de Sistemas · Ministerio de Educación, 2026'],
+        ['Certificado de Egreso – Ingeniería de Sistemas · UAB, 2025'],
+        ['Carta de Conformidad – Trabajo Dirigido · Boliviana de Aviación, 2026'],
+        ['Certificado de Trabajo Dirigido – BoA · 824 horas (2025–2026)'],
+        ['Certificado de Práctica Profesional – BoA · 345 horas (2025)'],
+        ['Scrum Foundation Professional Certification (SFPC) · CertiProf, 2024'],
+        ['III Convención Internacional en Ing. de Sistemas · UAB, 2025'],
+        ['II Jornada de Actualización: Ethical Hacking en la Era Digital · UAB, 2024'],
+        ['II Convención Internacional: Tendencias en Inteligencia Artificial · UAB, 2023'],
+        ['I Jornada de Actualización en Ingeniería de Sistemas · UAB, 2023'],
+        ['Diploma de Bachiller en Humanidades · 2020']
+    ].map(([titulo], i) => ({
+    src: 'Imagenes/Certificados/cert-' + String(i + 1).padStart(2, '0') + '.webp',
+    titulo
+}));
+
+const visor = document.getElementById('visor');
+const visorPaginas = document.getElementById('visor-paginas');
+
+function abrirVisor() {
+    if (!visorPaginas.children.length) {
+        visorPaginas.innerHTML = certificados.map((c, i) => `
+            <figure class="visor-pagina">
+                <img src="${c.src}" alt="${c.titulo}" loading="${i < 2 ? 'eager' : 'lazy'}" draggable="false">
+                <figcaption>${String(i + 1).padStart(2, '0')} · ${c.titulo}</figcaption>
+            </figure>`).join('');
+    }
+    visorPaginas.scrollTop = 0;
+    visor.classList.add('abierto');
+    document.body.classList.add('bloqueado');
+}
+
+function cerrarVisor() {
+    visor.classList.remove('abierto', 'protegiendo');
+    document.body.classList.remove('bloqueado');
+}
+
+document.getElementById('ver-certificados').addEventListener('click', abrirVisor);
+document.getElementById('visor-cerrar').addEventListener('click', cerrarVisor);
+visor.addEventListener('click', e => { if (e.target === visor) cerrarVisor(); });
+// Sin clic derecho, arrastre ni atajos de guardar/imprimir mientras el visor está abierto
+['contextmenu', 'dragstart'].forEach(ev => visor.addEventListener(ev, e => e.preventDefault()));
+document.addEventListener('keydown', e => {
+    if (!visor.classList.contains('abierto')) return;
+    if (e.key === 'Escape') cerrarVisor();
+    if ((e.ctrlKey || e.metaKey) && ['s', 'p'].includes(e.key.toLowerCase())) e.preventDefault();
+});
+
+// ---------- Disuasión de capturas de pantalla ----------
+// Un sitio web no puede bloquear capturas del sistema operativo ni del celular;
+// esto tapa los certificados en los casos que el navegador sí puede detectar.
+let escudoTimer = null;
+function proteger(ms = 0) {
+    if (!visor.classList.contains('abierto')) return;
+    visor.classList.add('protegiendo');
+    clearTimeout(escudoTimer);
+    if (ms) escudoTimer = setTimeout(desproteger, ms);
+}
+function desproteger() {
+    clearTimeout(escudoTimer);
+    if (document.hasFocus() && !document.hidden) visor.classList.remove('protegiendo');
+}
+// Herramientas de recorte (Win+Shift+S, Cmd+Shift+4...) y cambiar de ventana quitan el foco
+window.addEventListener('blur', () => proteger());
+window.addEventListener('focus', desproteger);
+document.addEventListener('visibilitychange', () => document.hidden ? proteger() : desproteger());
+document.addEventListener('keydown', e => {
+    if (!visor.classList.contains('abierto')) return;
+    const atajoMac = e.metaKey && e.shiftKey && ['3', '4', '5', 's'].includes(e.key.toLowerCase());
+    const atajoWin = e.key === 'Meta' || e.key === 'OS'; // tecla Windows (Win+Shift+S)
+    if (e.key === 'PrintScreen' || atajoMac || atajoWin) proteger(2500);
+});
+document.addEventListener('keyup', e => {
+    if (e.key !== 'PrintScreen' || !visor.classList.contains('abierto')) return;
+    proteger(2500);
+    // Intenta reemplazar lo que la tecla Imprimir Pantalla copió al portapapeles
+    if (navigator.clipboard) navigator.clipboard.writeText('Contenido protegido - Gabriel Condori Rondo').catch(() => {});
+});
+// Al imprimir o guardar como PDF tampoco aparecen
+window.addEventListener('beforeprint', () => proteger());
+window.addEventListener('afterprint', desproteger);
+
 // ---------- Inicio ----------
 document.addEventListener('DOMContentLoaded', () => {
     titulosAnimados();
     revelarAlScroll();
     declaracionAnimada();
     rolesAnimados();
-    animarHabilidades();
-    filtrosPortfolio();
     footerAnimado();
     seccionActiva();
 });
